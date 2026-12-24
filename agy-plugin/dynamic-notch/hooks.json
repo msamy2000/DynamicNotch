@@ -1,14 +1,10 @@
 {
-  "hooks": {
+  "dynamic-notch": {
     "PreInvocation": [
       {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/notify_notch.py\" PreInvocation"
-          }
-        ]
+        "type": "command",
+        "command": "python3 ./scripts/notify_notch.py PreInvocation",
+        "timeout": 5
       }
     ],
     "PreToolUse": [
@@ -17,7 +13,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/notify_notch.py\" PreToolUse"
+            "command": "python3 ./scripts/notify_notch.py PreToolUse",
+            "timeout": 5
           }
         ]
       }
@@ -28,20 +25,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/notify_notch.py\" PostToolUse"
+            "command": "python3 ./scripts/notify_notch.py PostToolUse",
+            "timeout": 5
           }
         ]
       }
     ],
     "Stop": [
       {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/notify_notch.py\" Stop"
-          }
-        ]
+        "type": "command",
+        "command": "python3 ./scripts/notify_notch.py Stop",
+        "timeout": 5
       }
     ]
   }
