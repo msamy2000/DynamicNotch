@@ -331,7 +331,7 @@ public final class NotchWindowController {
             viewModel.expansionState = newState
         }
 
-        panel?.ignoresMouseEvents = viewModel.isHiddenForFullscreen
+        panel?.ignoresMouseEvents = viewModel.isHiddenForFullscreen || (!isInside && newState != .expanded)
 
         hoverTimer?.invalidate()
         hoverTimer = nil
